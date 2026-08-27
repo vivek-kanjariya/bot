@@ -24,7 +24,7 @@ jobs:
         run: pip install requests pandas
 
       - name: Execute Advanced Feature Pre-Filter Pipeline
-        run: python ML.PY
+        run: python ml.py
 
       - name: Execute Direct Scanner Engine
         run: python checker.py
