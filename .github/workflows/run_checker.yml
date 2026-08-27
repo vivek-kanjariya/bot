@@ -35,9 +35,8 @@ jobs:
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action Bot"
           
-          # Structural validation logic checking for file generation
           if [ -f available.txt ]; then
-            logger.info("Target payload discovered. Initializing push array...")
+            echo "Target payload discovered. Initializing push array..."
             git add available.txt
             git commit -m "Automated Sync: Premium username harvested! 🎯"
             git push
