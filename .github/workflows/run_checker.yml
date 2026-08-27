@@ -34,6 +34,13 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action Bot"
-          git add available.txt || true
-          git commit -m "Automated Sync: Updated discovered usernames data array" || true
-          git push || true
+          
+          # Structural validation logic checking for file generation
+          if [ -f available.txt ]; then
+            logger.info("Target payload discovered. Initializing push array...")
+            git add available.txt
+            git commit -m "Automated Sync: Premium username harvested! 🎯"
+            git push
+          else
+            echo "No usernames discovered in this window block. Target space remains secure."
+          fi
