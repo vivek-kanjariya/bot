@@ -1,0 +1,39 @@
+name: Direct Instagram Scanner
+
+on:
+  schedule:
+    - cron: '0 */4 * * *' # Automatically wakes up and runs every 4 hours, 24/7
+  workflow_dispatch: # Allows you to manually trigger it by clicking a button
+
+permissions:
+  contents: write # Allows GitHub to save your found names back into your repository
+
+jobs:
+  run-scanner:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clone Code Repository
+        uses: actions/checkout@v4
+
+      - name: Initialize Python core Environment
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Runtime Network Dependencies
+        run: pip install requests pandas
+
+      - name: Execute Advanced Feature Pre-Filter Pipeline
+        run: python ML.PY
+
+      - name: Execute Direct Scanner Engine
+        run: python checker.py
+
+      - name: Save and Commit Discovered Usernames
+        if: always()
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action Bot"
+          git add available.txt || true
+          git commit -m "Automated Sync: Updated discovered usernames data array" || true
+          git push || true
